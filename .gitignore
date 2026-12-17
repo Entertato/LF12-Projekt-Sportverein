@@ -1,12 +1,42 @@
-# Default ignored files
-/shelf/
-/workspace.xml
-# Editor-based HTTP Client requests
-/httpRequests/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
 
+# Datenbank (wird über backend/init_db.py erzeugt)
 data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
 *.sqlite
 *.sqlite3
-__pycache__/
-.venv/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Umgebungsvariablen / Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE (.vscode/tasks.json bleibt bewusst im Repo)
 .idea/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+*.swp
+
+# JetBrains (aus der Remote-Version)
+/shelf/
+/workspace.xml
+/httpRequests/
