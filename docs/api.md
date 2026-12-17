@@ -118,6 +118,105 @@ Liefert den gewählten Sportler sowie **alle Disziplinen** jeweils mit seinen ge
 }
 ```
 
+---
+
+## 3. Sportler anlegen
+
+`POST /api/sportler`
+
+Legt einen neuen Sportler an. `austrittsdatum` ist beim Anlegen noch `null`.
+
+**Was das Frontend schickt (Request Body):**
+```json
+{
+  "vorname": "Mia",
+  "nachname": "Berger",
+  "geburtsdatum": "2010-03-14",
+  "eintrittsdatum": "2026-12-17"
+}
+```
+
+**Antwort (`201 Created`):**
+```json
+{
+  "sportler_id": 6,
+  "vorname": "Mia",
+  "nachname": "Berger",
+  "geburtsdatum": "2010-03-14",
+  "eintrittsdatum": "2026-12-17",
+  "austrittsdatum": null
+}
+```
+
+---
+
+## 4. Sportler austragen (mit Austrittsdatum)
+
+`PATCH /api/sportler/{sportler_id}`  
+Beispiel: `PATCH /api/sportler/6`
+
+Setzt das `austrittsdatum` – der Sportler gilt ab dann als inaktiv, seine bisherigen Zeiten bleiben aber erhalten. *(Muss `>= eintrittsdatum` sein.)*
+
+**Was das Frontend schickt (Request Body):**
+```json
+{
+  "austrittsdatum": "2026-12-17"
+}
+```
+
+**Antwort (`200 OK`):**
+```json
+{
+  "sportler_id": 6,
+  "vorname": "Mia",
+  "nachname": "Berger",
+  "geburtsdatum": "2010-03-14",
+  "eintrittsdatum": "2026-12-17",
+  "austrittsdatum": "2026-12-17"
+}
+```
+
+*(Falls ein Sportler komplett aus der Datenbank gelöscht werden soll, z. B. bei Fehleingabe: `DELETE /api/sportler/{sportler_id}` → Antwort `204 No Content`, löscht auch seine Zeiten.)*
+
+---
+
+## 5. Trainingszeit einfügen
+
+`POST /api/trainingszeiten`
+
+Die Zuordnung passiert einfach über `sportler_id` und `disziplin_id`. `notiz` darf weggelassen oder `null` sein.
+
+**Was das Frontend schickt (Request Body):**
+```json
+{
+  "sportler_id": 1,
+  "disziplin_id": 1,
+  "zeit_ms": 11950,
+  "datum": "2026-12-17",
+  "notiz": "Gute Bedingungen"
+}
+```
+
+**Antwort (`201 Created`):**
+```json
+{
+  "trainingszeit_id": 28,
+  "sportler_id": 1,
+  "disziplin_id": 1,
+  "zeit_ms": 11950,
+  "zeit_formatiert": "11,95 s",
+  "datum": "2026-12-17",
+  "notiz": "Gute Bedingungen"
+}
+```
+
+---
+
+## Typische Fehler bei Punkt 3–5
+
+* **`400 Bad Request`:** Pflichtfeld fehlt, `zeit_ms <= 0`, `austrittsdatum` liegt vor `eintrittsdatum` oder Trainingsdatum liegt nach dem `austrittsdatum`.
+* **`404 Not Found`:** `sportler_id` oder `disziplin_id` gibt es nicht.
+
 **Fehler (`404 Not Found`), falls die ID nicht existiert:**
 ```json
 {
