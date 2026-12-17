@@ -1,0 +1,495 @@
+{
+  "sportarten": [
+    {
+      "id": 1,
+      "name": "Leichtathletik"
+    },
+    {
+      "id": 2,
+      "name": "Schwimmen"
+    }
+  ],
+  "disziplinen": [
+    {
+      "id": 1,
+      "sportartId": 1,
+      "name": "100 m",
+      "messgroesse": "Zeit",
+      "einheit": "ms",
+      "wertungsrichtung": "kleiner_besser"
+    },
+    {
+      "id": 2,
+      "sportartId": 1,
+      "name": "400 m",
+      "messgroesse": "Zeit",
+      "einheit": "ms",
+      "wertungsrichtung": "kleiner_besser"
+    },
+    {
+      "id": 3,
+      "sportartId": 1,
+      "name": "1.000 m",
+      "messgroesse": "Zeit",
+      "einheit": "ms",
+      "wertungsrichtung": "kleiner_besser"
+    },
+    {
+      "id": 4,
+      "sportartId": 2,
+      "name": "50 m Freistil",
+      "messgroesse": "Zeit",
+      "einheit": "ms",
+      "wertungsrichtung": "kleiner_besser"
+    },
+    {
+      "id": 5,
+      "sportartId": 2,
+      "name": "100 m Brust",
+      "messgroesse": "Zeit",
+      "einheit": "ms",
+      "wertungsrichtung": "kleiner_besser"
+    }
+  ],
+  "sportgruppen": [
+    {
+      "id": 1,
+      "name": "Sprint U18",
+      "sportartId": 1
+    },
+    {
+      "id": 2,
+      "name": "Lauf Erwachsene",
+      "sportartId": 1
+    },
+    {
+      "id": 3,
+      "name": "Schwimmen U16",
+      "sportartId": 2
+    },
+    {
+      "id": 4,
+      "name": "Schwimmen Erwachsene",
+      "sportartId": 2
+    }
+  ],
+  "personen": [
+    {
+      "id": 1,
+      "vorname": "Mia",
+      "nachname": "Krüger",
+      "geburtsdatum": "2009-04-12",
+      "geschlecht": "w",
+      "sportgruppeIds": [
+        1,
+        3
+      ],
+      "aktiv": true,
+      "eintrittsdatum": "2024-03-01"
+    },
+    {
+      "id": 2,
+      "vorname": "Jonas",
+      "nachname": "Weber",
+      "geburtsdatum": "2008-09-30",
+      "geschlecht": "m",
+      "sportgruppeIds": [
+        1
+      ],
+      "aktiv": true,
+      "eintrittsdatum": "2024-03-01"
+    },
+    {
+      "id": 3,
+      "vorname": "Lea",
+      "nachname": "Schmidt",
+      "geburtsdatum": "2010-01-22",
+      "geschlecht": "w",
+      "sportgruppeIds": [
+        3
+      ],
+      "aktiv": true,
+      "eintrittsdatum": "2024-03-01"
+    },
+    {
+      "id": 4,
+      "vorname": "Finn",
+      "nachname": "Becker",
+      "geburtsdatum": "2008-06-05",
+      "geschlecht": "m",
+      "sportgruppeIds": [
+        1
+      ],
+      "aktiv": true,
+      "eintrittsdatum": "2024-03-01"
+    },
+    {
+      "id": 5,
+      "vorname": "Emma",
+      "nachname": "Wolf",
+      "geburtsdatum": "1994-11-17",
+      "geschlecht": "w",
+      "sportgruppeIds": [
+        2
+      ],
+      "aktiv": true,
+      "eintrittsdatum": "2024-03-01"
+    }
+  ],
+  "auffaelligkeiten": [
+    {
+      "id": 1,
+      "name": "Gegenwind"
+    },
+    {
+      "id": 2,
+      "name": "Rückenwind"
+    },
+    {
+      "id": 3,
+      "name": "Fehlstart"
+    },
+    {
+      "id": 4,
+      "name": "Wettkampf"
+    },
+    {
+      "id": 5,
+      "name": "Krank"
+    },
+    {
+      "id": 6,
+      "name": "Verletzung"
+    }
+  ],
+  "leistungen": [
+    {
+      "id": 1,
+      "personId": 1,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-09-02",
+      "zeitMs": 13210,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-09-02T18:30:00Z"
+    },
+    {
+      "id": 2,
+      "personId": 1,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-09-16",
+      "zeitMs": 13050,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-09-16T18:30:00Z"
+    },
+    {
+      "id": 3,
+      "personId": 1,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-10-14",
+      "zeitMs": 12930,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-10-14T18:30:00Z"
+    },
+    {
+      "id": 4,
+      "personId": 1,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-11-11",
+      "zeitMs": 12710,
+      "kontext": "Wettkampf",
+      "auffaelligkeiten": [
+        "Wettkampf",
+        "Rückenwind"
+      ],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-11T18:30:00Z"
+    },
+    {
+      "id": 5,
+      "personId": 1,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-11-25",
+      "zeitMs": 12800,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-25T18:30:00Z"
+    },
+    {
+      "id": 6,
+      "personId": 1,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-12-09",
+      "zeitMs": 12840,
+      "kontext": "Training",
+      "auffaelligkeiten": [
+        "Gegenwind"
+      ],
+      "notiz": "Start etwas spät",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-09T18:30:00Z"
+    },
+    {
+      "id": 7,
+      "personId": 1,
+      "disziplinId": 4,
+      "sportgruppeId": 3,
+      "datum": "2026-10-21",
+      "zeitMs": 34100,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-10-21T18:30:00Z"
+    },
+    {
+      "id": 8,
+      "personId": 1,
+      "disziplinId": 4,
+      "sportgruppeId": 3,
+      "datum": "2026-11-18",
+      "zeitMs": 33620,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-18T18:30:00Z"
+    },
+    {
+      "id": 9,
+      "personId": 1,
+      "disziplinId": 4,
+      "sportgruppeId": 3,
+      "datum": "2026-12-02",
+      "zeitMs": 33400,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "Wende deutlich besser",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-02T18:30:00Z"
+    },
+    {
+      "id": 10,
+      "personId": 1,
+      "disziplinId": 2,
+      "sportgruppeId": 1,
+      "datum": "2026-12-16",
+      "zeitMs": 61800,
+      "kontext": "Training",
+      "auffaelligkeiten": [
+        "Krank"
+      ],
+      "notiz": "Erkältet, Tempo nach 300 m rausgenommen",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-16T18:30:00Z"
+    },
+    {
+      "id": 11,
+      "personId": 2,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-11-25",
+      "zeitMs": 12050,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-25T18:30:00Z"
+    },
+    {
+      "id": 12,
+      "personId": 2,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-12-09",
+      "zeitMs": 11920,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-09T18:30:00Z"
+    },
+    {
+      "id": 13,
+      "personId": 3,
+      "disziplinId": 4,
+      "sportgruppeId": 3,
+      "datum": "2026-11-04",
+      "zeitMs": 36850,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-04T18:30:00Z"
+    },
+    {
+      "id": 14,
+      "personId": 3,
+      "disziplinId": 4,
+      "sportgruppeId": 3,
+      "datum": "2026-11-18",
+      "zeitMs": 36200,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-18T18:30:00Z"
+    },
+    {
+      "id": 15,
+      "personId": 3,
+      "disziplinId": 5,
+      "sportgruppeId": 3,
+      "datum": "2026-12-02",
+      "zeitMs": 98450,
+      "kontext": "Training",
+      "auffaelligkeiten": [
+        "Fehlstart"
+      ],
+      "notiz": "Zweiter Versuch gewertet",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-02T18:30:00Z"
+    },
+    {
+      "id": 16,
+      "personId": 4,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-10-14",
+      "zeitMs": 12480,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-10-14T18:30:00Z"
+    },
+    {
+      "id": 17,
+      "personId": 4,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-11-11",
+      "zeitMs": 12200,
+      "kontext": "Wettkampf",
+      "auffaelligkeiten": [
+        "Wettkampf"
+      ],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-11T18:30:00Z"
+    },
+    {
+      "id": 18,
+      "personId": 4,
+      "disziplinId": 1,
+      "sportgruppeId": 1,
+      "datum": "2026-12-09",
+      "zeitMs": 12310,
+      "kontext": "Training",
+      "auffaelligkeiten": [
+        "Verletzung"
+      ],
+      "notiz": "Leichte Wadenprobleme, nicht voll gelaufen",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-09T18:30:00Z"
+    },
+    {
+      "id": 19,
+      "personId": 5,
+      "disziplinId": 3,
+      "sportgruppeId": 2,
+      "datum": "2026-10-07",
+      "zeitMs": 245300,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-10-07T18:30:00Z"
+    },
+    {
+      "id": 20,
+      "personId": 5,
+      "disziplinId": 3,
+      "sportgruppeId": 2,
+      "datum": "2026-11-04",
+      "zeitMs": 241900,
+      "kontext": "Training",
+      "auffaelligkeiten": [],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-11-04T18:30:00Z"
+    },
+    {
+      "id": 21,
+      "personId": 5,
+      "disziplinId": 3,
+      "sportgruppeId": 2,
+      "datum": "2026-12-02",
+      "zeitMs": 238650,
+      "kontext": "Training",
+      "auffaelligkeiten": [
+        "Gegenwind"
+      ],
+      "notiz": "",
+      "erfasstVon": "trainer.sprint",
+      "erfasstAm": "2026-12-02T18:30:00Z"
+    }
+  ],
+  "benutzer": [
+    {
+      "id": 1,
+      "benutzername": "admin",
+      "rolle": "Administrator",
+      "personId": null
+    },
+    {
+      "id": 2,
+      "benutzername": "abteilungsleitung",
+      "rolle": "Abteilungsleitung",
+      "personId": null
+    },
+    {
+      "id": 3,
+      "benutzername": "trainer.sprint",
+      "rolle": "Trainer",
+      "sportgruppeIds": [
+        1,
+        2
+      ],
+      "personId": null
+    },
+    {
+      "id": 4,
+      "benutzername": "trainer.schwimmen",
+      "rolle": "Trainer",
+      "sportgruppeIds": [
+        3,
+        4
+      ],
+      "personId": null
+    },
+    {
+      "id": 5,
+      "benutzername": "mia.krueger",
+      "rolle": "Sportler",
+      "personId": 1
+    }
+  ]
+}
