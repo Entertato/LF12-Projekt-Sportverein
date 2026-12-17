@@ -1,0 +1,71 @@
+{
+  "sportler_id": 1,
+  "vorname": "Max",
+  "nachname": "Mustermann",
+  "geburtsdatum": "2008-04-12",
+  "disziplinen": [
+    {
+      "disziplin_id": 1,
+      "bezeichnung": "100 m Lauf",
+      "sportart": "Leichtathletik",
+      "zeiteinheit": "s",
+      "wertungsrichtung": "ASC",
+      "zeiten": [
+        {
+          "trainingszeit_id": 1,
+          "datum": "2026-09-05",
+          "zeit_ms": 12480,
+          "zeit_formatiert": "12,48 s",
+          "notiz": "Saisonstart"
+        },
+        {
+          "trainingszeit_id": 5,
+          "datum": "2026-12-04",
+          "zeit_ms": 11840,
+          "zeit_formatiert": "11,84 s",
+          "notiz": "Testlauf"
+        }
+      ]
+    },
+    {
+      "disziplin_id": 2,
+      "bezeichnung": "100 m Freistil",
+      "sportart": "Schwimmen",
+      "zeiteinheit": "min",
+      "wertungsrichtung": "ASC",
+      "zeiten": [
+        {
+          "trainingszeit_id": 18,
+          "datum": "2026-12-11",
+          "zeit_ms": 67900,
+          "zeit_formatiert": "01:07,90",
+          "notiz": "Kurzbahn"
+        }
+      ]
+    },
+    {
+      "disziplin_id": 3,
+      "bezeichnung": "Plank (Halten)",
+      "sportart": "Fitness",
+      "zeiteinheit": "s",
+      "wertungsrichtung": "DESC",
+      "zeiten": [
+        {
+          "trainingszeit_id": 24,
+          "datum": "2026-12-14",
+          "zeit_ms": 152000,
+          "zeit_formatiert": "152,00 s",
+          "notiz": "Neue PB"
+        }
+      ]
+    },
+    {
+      "disziplin_id": 4,
+      "bezeichnung": "3000 m Lauf",
+      "sportart": "Leichtathletik",
+      "zeiteinheit": "min",
+      "wertungsrichtung": "ASC",
+      "zeiten": []
+    }
+  ]
+}
