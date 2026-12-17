@@ -1,12 +1,14 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.db import get_connection
+from backend import service
+from backend.schemas import SportlerAustritt, SportlerCreate, TrainingszeitCreate
+from backend.service import ApiFehler
 
-app = FastAPI()
+app = FastAPI(title="Vereinszeit API")
 
-# Erlaubt dem Vue-Frontend (z. B. localhost:5173), Anfragen ans Backend zu schicken
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -15,89 +17,52 @@ app.add_middleware(
 )
 
 
-def formatiere_zeit(zeit_ms: int, einheit: str) -> str:
-    if einheit == "ms":
-        return f"{zeit_ms} ms"
-    if einheit == "s":
-        return f"{round(zeit_ms / 1000, 2):.2f}".replace(".", ",") + " s"
-    # einheit == "min"
-    hundertstel = round(zeit_ms / 10)
-    minuten, rest = divmod(hundertstel, 6000)
-    sekunden, h = divmod(rest, 100)
-    return f"{minuten:02d}:{sekunden:02d},{h:02d}"
+@app.exception_handler(ApiFehler)
+async def api_fehler_handler(_request: Request, exc: ApiFehler):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"error": exc.error, "message": exc.message},
+    )
 
 
-# 1. Alle Teilnehmer abrufen -> GET /api/sportler
+@app.exception_handler(RequestValidationError)
+async def validation_fehler_handler(_request: Request, exc: RequestValidationError):
+    erster = exc.errors()[0] if exc.errors() else {}
+    feld = ".".join(str(teil) for teil in erster.get("loc", []) if teil != "body")
+    grund = erster.get("msg", "Ungültige Eingabe.")
+    nachricht = f"{feld}: {grund}" if feld else grund
+    return JSONResponse(
+        status_code=400,
+        content={"error": "validation_error", "message": nachricht},
+    )
+
+
 @app.get("/api/sportler")
 def get_sportler():
-    conn = get_connection()
-    try:
-        rows = conn.execute(
-            "SELECT sportler_id, vorname, nachname, geburtsdatum "
-            "FROM sportler ORDER BY sportler_id"
-        ).fetchall()
-    finally:
-        conn.close()
-
-    # FastAPI macht aus dieser Liste automatisch ein JSON-Array (200 OK)
-    return [dict(row) for row in rows]
+    return service.liste_sportler()
 
 
-# 2. Details nach Klick -> GET /api/sportler/{sportler_id}
 @app.get("/api/sportler/{sportler_id}")
 def get_sportler_details(sportler_id: int):
-    conn = get_connection()
-    try:
-        sportler = conn.execute(
-            "SELECT sportler_id, vorname, nachname, geburtsdatum "
-            "FROM sportler WHERE sportler_id = ?",
-            (sportler_id,),
-        ).fetchone()
+    return service.hole_sportler_details(sportler_id)
 
-        if sportler is None:
-            return JSONResponse(
-                status_code=404,
-                content={
-                    "error": "not_found",
-                    "message": f"Sportler mit ID {sportler_id} wurde nicht gefunden.",
-                },
-            )
 
-        disziplinen = conn.execute(
-            "SELECT disziplin_id, bezeichnung, sportart, zeiteinheit, wertungsrichtung "
-            "FROM disziplin ORDER BY disziplin_id"
-        ).fetchall()
+@app.post("/api/sportler", status_code=status.HTTP_201_CREATED)
+def post_sportler(daten: SportlerCreate):
+    return service.lege_sportler_an(daten)
 
-        zeiten = conn.execute(
-            "SELECT trainingszeit_id, disziplin_id, datum, zeit_ms, notiz "
-            "FROM trainingszeit WHERE sportler_id = ? "
-            "ORDER BY datum ASC, trainingszeit_id ASC",
-            (sportler_id,),
-        ).fetchall()
-    finally:
-        conn.close()
 
-    # Zeiten nach disziplin_id sortiert einsortieren (leere Liste [], falls keine vorhanden)
-    zeiten_pro_disziplin = {d["disziplin_id"]: [] for d in disziplinen}
-    einheit_pro_disziplin = {d["disziplin_id"]: d["zeiteinheit"] for d in disziplinen}
+@app.patch("/api/sportler/{sportler_id}")
+def patch_sportler(sportler_id: int, daten: SportlerAustritt):
+    return service.trage_sportler_aus(sportler_id, daten)
 
-    for z in zeiten:
-        d_id = z["disziplin_id"]
-        zeiten_pro_disziplin[d_id].append({
-            "trainingszeit_id": z["trainingszeit_id"],
-            "datum": z["datum"],
-            "zeit_ms": z["zeit_ms"],
-            "zeit_formatiert": formatiere_zeit(z["zeit_ms"], einheit_pro_disziplin[d_id]),
-            "notiz": z["notiz"],
-        })
 
-    # Alles zu einer verschachtelten Antwort zusammenbauen
-    disziplinen_liste = []
-    for d in disziplinen:
-        eintrag = dict(d)
-        eintrag["zeiten"] = zeiten_pro_disziplin[d["disziplin_id"]]
-        disziplinen_liste.append(eintrag)
+@app.delete("/api/sportler/{sportler_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_sportler(sportler_id: int):
+    service.loesche_sportler(sportler_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
-    ergebnis = dict(sportler)
-    ergebnis["disziplinen"] = disziplinen_liste
-    return ergebnis
+
+@app.post("/api/trainingszeiten", status_code=status.HTTP_201_CREATED)
+def post_trainingszeit(daten: TrainingszeitCreate):
+    return service.fuege_trainingszeit_hinzu(daten)

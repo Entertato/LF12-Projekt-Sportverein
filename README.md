@@ -43,3 +43,7 @@ Die API läuft anschließend unter http://127.0.0.1:8000 (Dokumentation unter `/
 | `.venvScriptsActivate.ps1: Befehl nicht gefunden` | Das ist der Windows-Befehl. Unter Linux `source .venv/bin/activate` |
 | `externally-managed-environment` | Nicht systemweit installieren, sondern erst die virtuelle Umgebung anlegen und aktivieren |
 | `Befehl 'uvicorn' wurde nicht gefunden` | Virtuelle Umgebung aktivieren (`source .venv/bin/activate`) und `pip install fastapi uvicorn` ausführen |
+
+
+
+python -m pip install pytest httpx

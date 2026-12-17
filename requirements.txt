@@ -1,0 +1,8 @@
+# Backend / REST-API
+fastapi
+uvicorn
+pydantic
+
+# Tests (pytest + FastAPI TestClient)
+pytest
+httpx
