@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DB: Erstellen (mit Testdaten)",
+      "type": "shell",
+      "command": "python",
+      "args": ["backend/init_db.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Zurücksetzen (mit Testdaten)",
+      "type": "shell",
+      "command": "python",
+      "args": ["backend/init_db.py", "--reset"],
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Zurücksetzen (leer)",
+      "type": "shell",
+      "command": "python",
+      "args": ["backend/init_db.py", "--reset", "--no-seed"],
+      "problemMatcher": []
+    }
+  ]
+}
