@@ -1,27 +1,25 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import url from '../../../testdaten/testdaten.json?url'
+import sportlerUrl from '../../../testdaten/testDatenSportler.json?url'
 import LeistungsTabelle from './components/LeistungsTabelle.vue'
 import PersonenListe from './components/PersonenListe.vue'
 
-const daten = ref()
+const personen = ref()
 const person = ref()
 
-fetch(url)
+fetch(sportlerUrl)
   .then((antwort) => antwort.json())
-  .then((json) => (daten.value = json))
+  .then((json) => (personen.value = json))
 </script>
 
 <template>
-  <template v-if="daten">
-    <template v-if="person">
-      <button @click="person = undefined">Zurück</button>
-      <h1>Leistungen von {{ person.vorname }} {{ person.nachname }}</h1>
-      <LeistungsTabelle :daten="daten" :person="person" />
-    </template>
-    <template v-else>
-      <h1>Personen</h1>
-      <PersonenListe :personen="daten.personen" @auswahl="person = $event" />
-    </template>
+  <template v-if="person">
+    <button @click="person = undefined">Zurück</button>
+    <h1>Leistungen von {{ person.vorname }} {{ person.nachname }}</h1>
+    <LeistungsTabelle :sportler-id="person.sportler_id" />
+  </template>
+  <template v-else-if="personen">
+    <h1>Personen</h1>
+    <PersonenListe :personen="personen" @auswahl="person = $event" />
   </template>
 </template>

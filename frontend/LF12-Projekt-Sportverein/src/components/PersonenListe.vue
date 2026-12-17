@@ -5,7 +5,7 @@ defineEmits<{ auswahl: [person: any] }>()
 
 <template>
   <ul>
-    <li v-for="p in personen" :key="p.id">
+    <li v-for="p in personen" :key="p.sportler_id">
       <button @click="$emit('auswahl', p)">{{ p.vorname }} {{ p.nachname }}</button>
     </li>
   </ul>
