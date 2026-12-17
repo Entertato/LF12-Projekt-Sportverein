@@ -2,8 +2,10 @@
 import { ref } from 'vue'
 import url from '../../../testdaten/testdaten.json?url'
 import LeistungsTabelle from './components/LeistungsTabelle.vue'
+import PersonenListe from './components/PersonenListe.vue'
 
 const daten = ref()
+const person = ref()
 
 fetch(url)
   .then((antwort) => antwort.json())
@@ -11,6 +13,15 @@ fetch(url)
 </script>
 
 <template>
-  <h1>Leistungen</h1>
-  <LeistungsTabelle v-if="daten" :daten="daten" />
+  <template v-if="daten">
+    <template v-if="person">
+      <button @click="person = undefined">Zurück</button>
+      <h1>Leistungen von {{ person.vorname }} {{ person.nachname }}</h1>
+      <LeistungsTabelle :daten="daten" :person="person" />
+    </template>
+    <template v-else>
+      <h1>Personen</h1>
+      <PersonenListe :personen="daten.personen" @auswahl="person = $event" />
+    </template>
+  </template>
 </template>
