@@ -5,9 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [vue()],
   server: {
-    fs: {
-      // testdaten/ liegt im Projektroot, außerhalb des Frontend-Ordners
-      allow: ['.', '../../testdaten'],
+    // Leitet /api-Anfragen an das FastAPI-Backend weiter
+    proxy: {
+      '/api': 'http://127.0.0.1:8000',
     },
   },
 })

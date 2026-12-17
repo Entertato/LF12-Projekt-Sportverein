@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import maxUrl from '../../../../testdaten/testDatenMax.json?url'
-
 const { sportlerId } = defineProps<{ sportlerId: number }>()
 
-const detailUrls: Record<number, string> = { 1: maxUrl }
-const url = detailUrls[sportlerId]
-
 const details = ref()
+const fehler = ref('')
 
-if (url) {
-  fetch(url)
-    .then((antwort) => antwort.json())
-    .then((json) => (details.value = json))
-}
+fetch(`/api/sportler/${sportlerId}`)
+  .then((antwort) => {
+    if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`)
+    return antwort.json()
+  })
+  .then((json) => (details.value = json))
+  .catch(() => (fehler.value = 'Die Leistungen konnten nicht geladen werden.'))
 </script>
 
 <template>
-  <p v-if="!url">Für diese Person gibt es noch keine Testdaten.</p>
+  <p v-if="fehler">{{ fehler }}</p>
   <template v-else-if="details">
     <p v-if="details.disziplinen.every((d: any) => d.zeiten.length === 0)">Keine Leistungen vorhanden.</p>
     <table v-else>
