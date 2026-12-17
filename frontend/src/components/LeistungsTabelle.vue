@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import Chart from './Chart.vue'
 
 const { sportlerId } = defineProps<{ sportlerId: number }>()
 
@@ -37,5 +38,6 @@ fetch(`/api/sportler/${sportlerId}`)
         </template>
       </tbody>
     </table>
+    <Chart v-if="!details.disziplinen.every((d: any) => d.zeiten.length === 0)" :disziplinen="details.disziplinen" />
   </template>
 </template>

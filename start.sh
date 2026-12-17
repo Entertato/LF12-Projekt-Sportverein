@@ -16,7 +16,7 @@ if [ ! -f data/vereinszeit.db ]; then
 fi
 
 # --- Frontend vorbereiten ---
-FRONTEND=frontend/LF12-Projekt-Sportverein
+FRONTEND=frontend
 if [ ! -d "$FRONTEND/node_modules" ]; then
   (cd "$FRONTEND" && npm install)
 fi
